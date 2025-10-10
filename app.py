@@ -1,4 +1,4 @@
-
+print("="*25 +"\n  Morse Code Translation \n" + "="*25 )
 morse_en = {"a": "*-", "b": "-***", "c": "-*-*", "d": "-**", "e": "*", "f": "**-*", "g": "--*", "h": "****", "i": "**",
             "j": "*---", "k": "-*-", "l": "*-**", "m": "--", "n": "-*", "o": "---", "p": "*--*", "q": "--*-",
             "r": "*-*", "s": "***", "t": "-", "u": "**-", "v": "***-", "w": "*--", "x": "-**-", "y": "-*--",
@@ -8,37 +8,36 @@ morse_ar = {"ا": "*-", "ب": "-***", "ت": "-", "ث": "-*-*", "ج": "*---", "ح
             "ظ": "-*--", "ع": "*-*-", "غ": "--*", "ف": "**-*", "ق": "--*-", "ك": "-*-", "ل": "*-**", "م": "--",
             "ن": "-*", "ه": "**-**", "و": "*--", "ي": "**", "ء": "*", "ئ": "*", "ؤ": "*", "ة": "**-**", "ى": "**",
             "إ": "*-", "أ": "*-"}
+
 symbols = {"0": "-----", "1": "*----", "2": "**---", "3": "***--", "4": "****-", "5": "*****", "6": "-****",
            "7": "--***", "8": "---**", "9": "----*", " ": " ", ".": "*-*-*-", ",": "--**--", "،": "--**--",
            ";": "--**--", "؛": "--**--", ":": "---***", "?": "**--**", "!": "-*-*--", "-": "-****-", "/": "-**-*",
            "(": "-*--*-", ")": "-*--*-", '"': "*-**-*", "'": "*----*", "`": "*----*", "+": "*-*-*", "=": "-***-",
            "_": "**--*-", "$": "***-**-", "@": "*--*-*", "&": "*-***"}
-while True:
-    lang = input("Enter the language that you want(en/ar/symbols) or type 'exit' to quit: ")
-    if lang == "exit":
-        print("Finish")
-        break
-    text = input("please enter the text to translate: ")
-    result = []
-    if lang == "en":
-        selected_dict = morse_en
-    elif lang == "ar":
-        selected_dict = morse_ar
-    elif lang == "symbols":
-        selected_dict = symbols
-    elif lang == "ar" and lang == "en" and lang == "symbols":
-        print("your message has mixed language ")
-        continue
-    else:
-        print("your message include unsupported letters")
-        continue
- # Convert each character
-    for char in text:
-        if char.lower() in selected_dict:  # for English letters, use lower()
-            result.append(selected_dict [char.lower()])
+def morse(text):
+    morse_translation = []
+    for i in text:
+        if i in morse_en:
+            morse_translation.append(morse_en[i])
+        elif i in morse_ar:
+            morse_translation.append(morse_ar[i])
+        elif i in symbols:
+            morse_translation.append(symbols[i])
         else:
-            result.append("|")  # unknown character
+            print(f"Warning: Unsupported character '{i}' found.")
+            morse_translation.append("?")
+              # Placeholder for unsupported characters
+    return " ".join(morse_translation)
+# Main program
 
-    # Join and print
-    morse_text = " ".join(result)
-    print("Morse code:", morse_text)
+start = True
+while start:
+    text = input("please enter a text: ")
+    if text == "exit":
+        print("Game over")
+        start = False
+        break
+    else:
+        translation = morse(text)
+        print(translation)
+            
